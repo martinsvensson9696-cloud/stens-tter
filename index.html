@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stensätters Swipe</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f2ff;
+  color: #171326;
+}
+
+header {
+  background: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 450px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px #0002;
+}
+
+.photo {
+  height: 350px;
+  background: linear-gradient(135deg,#dcd4ff,#ffdce9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 100px;
+}
+
+.info {
+  padding: 20px;
+}
+
+.name {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.meta {
+  color: #777;
+  margin-top: 5px;
+}
+
+.bio {
+  margin-top: 15px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 25px;
+}
+
+button {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  box-shadow: 0 5px 20px #0002;
+  font-size: 30px;
+}
+
+.no {
+  color: #e05268;
+}
+
+.yes {
+  color: #35a86b;
+}
+
+#match {
+  display: none;
+  text-align: center;
+  background: white;
+  padding: 25px;
+  margin-top: 25px;
+  border-radius: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+💜 Stensätters Swipe
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<div class="photo" id="photo">😎</div>
+
+<div class="info">
+
+<div class="name" id="name">
+Alex, 16
+</div>
+
+<div class="meta" id="class">
+9A · Stensätterskolan
+</div>
+
+<div class="bio" id="bio">
+Gillar musik, fotboll och att hänga med kompisar.
+</div>
+
+</div>
+</div>
+
+<div class="buttons">
+
+<button class="no" onclick="swipe('no')">
+✕
+</button>
+
+<button class="yes" onclick="swipe('yes')">
+♥
+</button>
+
+</div>
+
+<div id="match">
+<h2>🎉 Det blev match!</h2>
+<p>Ni gillar varandra!</p>
+</div>
+
+</div>
+
+<script>
+
+const profiles = [
+
+{
+name:"Alex",
+age:16,
+className:"9A",
+emoji:"😎",
+bio:"Gillar musik, fotboll och att hänga med kompisar."
+},
+
+{
+name:"Sam",
+age:16,
+className:"9B",
+emoji:"🎧",
+bio:"Gaming, musik och roliga skolprojekt."
+},
+
+{
+name:"Nora",
+age:15,
+className:"8A",
+emoji:"🌸",
+bio:"Rita, fika och film."
+},
+
+{
+name:"Leo",
+age:17,
+className:"9C",
+emoji:"🏀",
+bio:"Basket, träning och memes."
+}
+
+];
+
+let current = 0;
+
+function showProfile() {
+
+if(current >= profiles.length) {
+
+document.getElementById("name").innerText =
+"Slut på profiler!";
+
+document.getElementById("class").innerText =
+"";
+
+document.getElementById("bio").innerText =
+"Starta om sidan för att testa igen.";
+
+document.getElementById("photo").innerText =
+"💜";
+
+return;
+
+}
+
+let p = profiles[current];
+
+document.getElementById("name").innerText =
+p.name + ", " + p.age;
+
+document.getElementById("class").innerText =
+p.className + " · Stensätterskolan";
+
+document.getElementById("bio").innerText =
+p.bio;
+
+document.getElementById("photo").innerText =
+p.emoji;
+
+}
+
+function swipe(direction) {
+
+if(direction === "yes") {
+
+document.getElementById("match").style.display =
+"block";
+
+setTimeout(function(){
+
+document.getElementById("match").style.display =
+"none";
+
+},1500);
+
+}
+
+current++;
+
+setTimeout(showProfile,300);
+
+}
+
+showProfile();
+
+</script>
+
+</body>
+</html>
